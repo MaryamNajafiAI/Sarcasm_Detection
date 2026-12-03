@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "MarSan at SemEval-2022 Task 6: iSarcasm detection"
+authors:
+  - family-names: Najafi
+    given-names: Maryam
+  - family-names: Tavan
+    given-names: Ehsan
+repository-code: "https://github.com/MaryNJ1995/Sarcasm_Detection"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "MarSan at SemEval-2022 Task 6: iSarcasm Detection via T5 and Sequence Learners"
+  authors:
+    - family-names: Najafi
+      given-names: Maryam
+    - family-names: Tavan
+      given-names: Ehsan
+  collection-title: "Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022)"
+  publisher:
+    name: "Association for Computational Linguistics"
+  conference:
+    name: "SemEval-2022"
+    city: Seattle
+    country: US
+  year: 2022
+  start: 978
+  end: 986
+  doi: "10.18653/v1/2022.semeval-1.137"
+  url: "https://aclanthology.org/2022.semeval-1.137/"

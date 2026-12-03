@@ -20,24 +20,24 @@ class BaseConfig:
 
         self.parser.add_argument("--processed_data_dir", type=str,
                                  default=Path(__file__).parents[
-                                             2].__str__() + "/data/SemEval/Task_B_EN/")
+                                             2].__str__() + "/data/SemEval/Task_A_EN/")
         self.parser.add_argument("--assets_dir", type=str,
                                  default=Path(__file__).parents[2].__str__() + "/assets/")
 
         self.parser.add_argument("--saved_model_path", type=str,
                                  default=Path(__file__).parents[
                                              2].__str__() + "/assets/SarcasmDetection/")
-        self.parser.add_argument("--lm_model_path", type=str,
-                                 default=Path(__file__).parents[3].__str__() +
-                                         "/pretrained_models/t5_en_large/",
-                                 help="Path of the multilingual lm model dir")
+        self.parser.add_argument("--lm_model_path", type=str, default="t5-large",
+                                 help="Hugging Face model id or local directory of the language model")
+        self.parser.add_argument("--lm_tokenizer_path", type=str, default="t5-large",
+                                 help="Hugging Face model id or local directory of the tokenizer")
 
         self.parser.add_argument("--csv_logger_path", type=str,
                                  default=Path(__file__).parents[2].__str__() + "/assets")
 
         self.parser.add_argument("--train_file", type=str, default="train_data.csv")
         self.parser.add_argument("--test_file", type=str, default="test_data.csv")
-        self.parser.add_argument("--val_file", type=str, default="test_data.csv")
+        self.parser.add_argument("--val_file", type=str, default="dev_data.csv")
 
         self.parser.add_argument("--data_headers", type=list, default=["tweet", "sarcastic"])
         self.parser.add_argument("--customized_headers", type=list, default=["texts", "labels"])

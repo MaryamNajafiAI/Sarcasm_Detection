@@ -72,7 +72,7 @@ class MultiHeadAttentionLayer(torch.nn.Module):
 
         self.dropout = torch.nn.Dropout(dropout)
 
-        self.scale = torch.sqrt(torch.FloatTensor([self.head_dim])).to("cuda:0")
+        self.scale = self.head_dim ** 0.5  # float: works on any device
 
     def forward(self, query, key, value):
         batch_size = query.shape[0]
