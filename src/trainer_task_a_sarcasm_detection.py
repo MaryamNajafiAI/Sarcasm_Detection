@@ -102,7 +102,7 @@ if __name__ == "__main__":
     EARLY_STOPPING_CALLBACK = EarlyStopping(monitor="val_loss", patience=50, mode="min")
 
     # Instantiate the Model Trainer
-    TRAINER = pl.Trainer(max_epochs=CONFIG.n_epochs, gpus=[0],
+    TRAINER = pl.Trainer(max_epochs=CONFIG.n_epochs, gpus=1 if torch.cuda.is_available() else None,
                          callbacks=[CHECKPOINT_CALLBACK, CHECKPOINT_CALLBACK_F1,
                                     EARLY_STOPPING_CALLBACK],
                          progress_bar_refresh_rate=60, logger=LOGGER)

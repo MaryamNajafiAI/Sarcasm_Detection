@@ -30,16 +30,16 @@ def create_dataset():
 
 def pre_process(input_text):
     input_text = re.sub(r"http\S+", "", input_text)
-    input_text = re.sub("http://[a-zA-z./\d]*", "", input_text)
+    input_text = re.sub(r"http://[a-zA-z./\d]*", "", input_text)
 
-    input_text = re.sub("@[^\s]+", "", input_text)
-    input_text = re.sub("@([^@]{0,30})\s", "", input_text)
+    input_text = re.sub(r"@[^\s]+", "", input_text)
+    input_text = re.sub(r"@([^@]{0,30})\s", "", input_text)
     input_text = re.sub("@([^@]{0,30})）", "", input_text)
     # input_text = input_text.replace("#Irony", " ")
     # input_text = input_text.replace("#irony", " ")
     # input_text = input_text.replace("#sarcasm", " ")
     # input_text = input_text.replace("#Sarcasm", " ")
-    input_text = re.sub("\s\s+", " ", input_text)
+    input_text = re.sub(r"\s\s+", " ", input_text)
 
     return input_text
 
@@ -150,4 +150,5 @@ def create_pair_data_set():
     test.to_csv("../data/SemEval/dev_data.csv", index=False)
 
 
-create_multi_label_data_set()
+if __name__ == "__main__":
+    create_multi_label_data_set()

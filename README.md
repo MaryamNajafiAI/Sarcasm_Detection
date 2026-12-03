@@ -1,37 +1,83 @@
-# Marsan at semeval-2022 task 6: isarcasm detection via t5 and sequence learners
+# MarSan at SemEval-2022 Task 6: iSarcasm detection with T5 and sequence learners
 
-The paper describes SemEval-2022’s shared task “Intended Sarcasm Detection in English and Arabic.” This task includes English and Arabic tweets with sarcasm and non-sarcasm samples and irony speech labels. The first two subtasks predict whether a text is sarcastic and the ironic category the sarcasm sample belongs to. The third one is to find the sarcastic sample from its non-sarcastic paraphrase. Deep neural networks have recently achieved highly competitive performance in many tasks. Combining deep learning with language models has also resulted in acceptable accuracy. Inspired by this, we propose a novel deep learning model on top of language models. On top of T5, this architecture uses an encoder module of the transformer, followed by LSTM and attention to utilizing past and future information, concentrating on informative tokens. Due to the success of the proposed model, we used the same architecture with a few modifications to the output layer in all three subtasks.
+[![Paper](https://img.shields.io/badge/ACL%20Anthology-2022.semeval--1.137-176B70?style=flat-square)](https://aclanthology.org/2022.semeval-1.137/)
+[![SemEval-2022 Task 6](https://img.shields.io/badge/SemEval--2022-Task%206%20iSarcasmEval-555?style=flat-square)](https://aclanthology.org/2022.semeval-1.111/)
+[![Python 3.8](https://img.shields.io/badge/python-3.8-555?style=flat-square)](requirements.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
 
+Code for our system in SemEval-2022 Task 6, **iSarcasmEval**: detecting *intended* sarcasm in English
+and Arabic tweets, where the labels come from the authors of the tweets themselves.
 
-<p align="center" width="100%" height="20">
-    <img width="33%" src="https://user-images.githubusercontent.com/86873813/220597764-0aeb72e0-682c-4b2c-b7a5-a9e18b6e3e65.png">
-</p>
+| Subtask | Question |
+|---|---|
+| A | Is the tweet sarcastic? (English and Arabic) |
+| B | Which kinds of ironic speech does it contain: sarcasm, irony, satire, understatement, overstatement, rhetorical question? (English) |
+| C | Given a sarcastic tweet and a non-sarcastic rephrase of it, which one is sarcastic? (English and Arabic) |
 
+## Approach
 
-the paper for this implementation can be found [here](https://aclanthology.org/2022.semeval-1.137/)
+```mermaid
+flowchart LR
+    T[Tweet] --> E[T5 encoder]
+    E --> X[Transformer encoder layer]
+    X --> L[BiLSTM]
+    L --> A[Attention]
+    A --> P[Max-pool]
+    P --> O[Output layer per subtask]
+```
 
+- One architecture serves all three subtasks; only the output layer changes.
+- The transformer layer and BiLSTM read the T5 representations in both directions, and attention
+  focuses on the tokens that carry the sarcasm.
+- A class-weighted loss handles the imbalance between sarcastic and non-sarcastic tweets; Subtask B
+  uses one binary head per category.
 
+## Data
 
-# Usages
-#### Train Model:
+| Folder (`data/SemEval/`) | Train | Dev | Test |
+|---|---|---|---|
+| `Task_A_EN` | 3,121 | 347 | 1,400 |
+| `Task_A_AR` | 2,481 | 373 | 1,400 |
+| `Task_B` | 2,601 | 867 | 1,400 |
+| `Task_C_EN` | 1,300 | 434 | 200 |
+| `Task_C_AR` | – | – | 200 |
 
-###### train task a:
-> trainer_task_a_sarcasm_detection.py
+The data belongs to the iSarcasmEval organisers, and their terms apply. `data/SarcasmTweetKaggle`,
+`data/Kaggle` and `data/ARSarcasm_ACL` hold public sarcasm corpora used for experiments with T5
+pre-fine-tuning (`src/models/pretrain_t5.py`).
 
-###### train task b:
-> trainer_task_b_multi_label.py
+## Setup and training
 
-###### train task c:
-> trainer_task_c_reparaphrase_detection.py
+```bash
+python3.8 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 
+python src/trainer_task_a_sarcasm_detection.py      # Subtask A, English
+```
 
-#### Test Model
+Defaults: `t5-large` (any Hugging Face id or local directory via `--lm_model_path`), data from
+`data/SemEval/Task_A_EN`, validation on its dev split, maximum length 100, learning rate 2e-5, early
+stopping on validation loss. Every option is in
+[`src/configuration/config.py`](src/configuration/config.py).
 
-###### inference task a:
-> python inferencer_task_a_sarcasm_detection.py
+Subtask A is the maintained path. The Subtask B and C trainers and the inference scripts come from
+the competition runs and refer to a few modules by their older names.
 
-###### inference task b,c:
-> python inferencer_task_b_multi_label.py
+## Citation
 
-###### inference ensemble models:
-> inferencer_ensemble.py
+```bibtex
+@inproceedings{najafi-tavan-2022-marsan,
+  title     = {{M}ar{S}an at {S}em{E}val-2022 Task 6: i{S}arcasm Detection via {T}5 and Sequence Learners},
+  author    = {Najafi, Maryam and Tavan, Ehsan},
+  booktitle = {Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022)},
+  year      = {2022},
+  address   = {Seattle, United States},
+  publisher = {Association for Computational Linguistics},
+  pages     = {978--986},
+  doi       = {10.18653/v1/2022.semeval-1.137}
+}
+```
+
+## License
+
+MIT. Team MarSan: [Maryam Najafi](https://github.com/MaryNJ1995) and [Ehsan Tavan](https://github.com/Ehsan-Tavan).
