@@ -80,4 +80,4 @@ the competition runs and refer to a few modules by their older names.
 
 ## License
 
-MIT. Team MarSan: [Maryam Najafi](https://github.com/MaryNJ1995) and [Ehsan Tavan](https://github.com/Ehsan-Tavan).
+MIT. Team MarSan: [Maryam Najafi](https://github.com/MaryamNajafiAI) and [Ehsan Tavan](https://github.com/Ehsan-Tavan).

@@ -6,7 +6,7 @@ authors:
     given-names: Maryam
   - family-names: Tavan
     given-names: Ehsan
-repository-code: "https://github.com/MaryNJ1995/Sarcasm_Detection"
+repository-code: "https://github.com/MaryamNajafiAI/Sarcasm_Detection"
 license: MIT
 preferred-citation:
   type: conference-paper
