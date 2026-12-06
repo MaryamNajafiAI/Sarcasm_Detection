@@ -136,3 +136,6 @@ dmypy.json
 
 summary
 assets
+
+# Task and pretraining corpora are downloaded from their sources (see README > Data)
+data/

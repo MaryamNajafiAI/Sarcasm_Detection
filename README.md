@@ -42,9 +42,17 @@ flowchart LR
 | `Task_C_EN` | 1,300 | 434 | 200 |
 | `Task_C_AR` | – | – | 200 |
 
-The data belongs to the iSarcasmEval organisers, and their terms apply. `data/SarcasmTweetKaggle`,
-`data/Kaggle` and `data/ARSarcasm_ACL` hold public sarcasm corpora used for experiments with T5
-pre-fine-tuning (`src/models/pretrain_t5.py`).
+The data is not part of this repository: it belongs to the iSarcasmEval organisers and is shared under
+their terms. Get the SemEval-2022 Task 6 data from [iSarcasmEval](https://github.com/iabufarha/iSarcasmEval)
+and save each subtask as `data/SemEval/<folder>/train_data.csv`, `dev_data.csv` and `test_data.csv`;
+the dev sets above were held out from the released training data.
+
+The experiments with T5 pre-fine-tuning (`src/models/pretrain_t5.py`) also used public sarcasm corpora,
+each under its own licence: the
+[News Headlines Dataset for Sarcasm Detection](https://www.kaggle.com/datasets/rmisra/news-headlines-dataset-for-sarcasm-detection)
+(`data/Kaggle/`), [ArSarcasm](https://github.com/iabufarha/ArSarcasm) (`data/ARSarcasm_ACL/`), iSarcasm
+(Oprea and Magdy, ACL 2020; `data/iSarcasmTweet/`) and a sarcastic-tweet corpus from Kaggle
+(`data/SarcasmTweetKaggle/`).
 
 ## Setup and training
 
